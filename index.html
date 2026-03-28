@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calm Mind Clinic | Compassionate Mental Health & Psychiatry</title>
+  <meta name="description" content="Modern mental health and psychiatry practice offering individual therapy, medication management, and online sessions. Warm, confidential, and evidence-based care in Austin, TX.">
+  <meta name="keywords" content="mental health, psychiatry, therapy, anxiety treatment, depression, trauma therapy, online therapy, Austin">
+  <meta name="author" content="Calm Mind Clinic">
+  <!-- Preconnect & Google Fonts + Simple Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FEFAF5;  /* soft warm off-white */
+      color: #2C2A29;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* warm neutrals, sage green, earthy */
+    :root {
+      --cream: #FDF8F0;
+      --beige: #F1E9DE;
+      --warm-gray: #E7DFD4;
+      --sage: #8BA888;
+      --deep-sage: #6F7E64;
+      --brown-soft: #B7A77D;
+      --charcoal-soft: #3E3C39;
+      --off-white: #FFFCF9;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+      --shadow-md: 0 12px 28px rgba(0,0,0,0.05);
+    }
+
+    /* gradient backgrounds */
+    .bg-gradient-warm {
+      background: linear-gradient(135deg, #FDF4E7 0%, #F9EFE2 100%);
+    }
+    .bg-soft-sage {
+      background: #F4F7F0;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--deep-sage);
+      transition: 0.2s;
+    }
+    a:hover {
+      color: #4A5C41;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 252, 249, 0.96);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(139, 168, 136, 0.2);
+      padding: 1rem 0;
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #5C6E51;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #B7A77D;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-weight: 500;
+      color: #3E3C39;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #6F7E64;
+      border-bottom: 2px solid #8BA888;
+      padding-bottom: 4px;
+    }
+    .btn-booking {
+      background: #8BA888;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-booking:hover {
+      background: #6F7E64;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #8BA888;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: #6F7E64;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #8BA888;
+      color: #5C6E51;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+    .btn-outline:hover {
+      background: #8BA88810;
+      border-color: #6F7E64;
+    }
+
+    /* Cards and sections */
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #3E3C39;
+      letter-spacing: -0.3px;
+      border-left: 5px solid #B7A77D;
+      padding-left: 1rem;
+    }
+    .services-grid, .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .service-card, .why-card {
+      background: var(--off-white);
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s;
+      border: 1px solid #F1E9DE;
+    }
+    .service-card:hover, .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: #DCCFBC;
+    }
+    .service-card i, .why-card i {
+      font-size: 2.2rem;
+      color: #8BA888;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-image {
+      flex: 1;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .cta-section {
+      background: #E9F0E4;
+      border-radius: 2rem;
+      text-align: center;
+      padding: 3rem;
+    }
+    footer {
+      background: #F1E9DE;
+      padding: 3rem 0 1.5rem;
+      margin-top: 2rem;
+      color: #4D4A46;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    /* forms */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 1.5rem;
+      border: 1px solid #E2D9CE;
+      background: white;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #8BA888;
+      box-shadow: 0 0 0 3px rgba(139,168,136,0.2);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    @media (max-width: 800px) {
+      .contact-grid, .hero {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+      .nav-flex {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1.2rem;
+      }
+      section {
+        padding: 3rem 0;
+      }
+    }
+    .map-placeholder {
+      background: #DBD2C4;
+      height: 200px;
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5C5B57;
+      font-size: 0.9rem;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item {
+      background: white;
+      margin-bottom: 1rem;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+    }
+    .hidden-page {
+      display: none;
+    }
+    .active-page {
+      display: block;
+    }
+    button, .btn-primary, .btn-outline {
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .success-message {
+      background: #8BA88820;
+      padding: 1rem;
+      border-radius: 2rem;
+      color: #3F5A34;
+    }
+    hr {
+      border: none;
+      height: 1px;
+      background: #E2D9CE;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-flex">
+      <div class="logo">calm mind <span>clinic</span></div>
+      <div class="nav-links" id="nav-links">
+        <a href="#" data-page="home" class="nav-link active">Home</a>
+        <a href="#" data-page="about" class="nav-link">About</a>
+        <a href="#" data-page="services" class="nav-link">Services</a>
+        <a href="#" data-page="resources" class="nav-link">Resources</a>
+        <a href="#" data-page="contact" class="nav-link">Contact</a>
+        <a href="#" data-page="book" class="btn-booking">Book Appointment</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="app">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="active-page">
+      <!-- Hero -->
+      <div class="bg-gradient-warm">
+        <div class="container hero" style="padding: 3rem 0 2rem 0;">
+          <div class="hero-content">
+            <h1 style="font-size: 3rem; line-height: 1.2; font-weight: 600; margin-bottom: 1rem;">Compassionate Mental Health Care for a Healthier, Balanced Life</h1>
+            <p style="font-size: 1.2rem; margin: 1rem 0 1.8rem; color: #4D4A46;">We provide personalized, confidential, and professional mental health support to help you feel better and live better.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <button class="btn-primary book-trigger">Book an Appointment</button>
+              <a href="#" data-page="contact" class="btn-outline nav-link">Contact Us</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="https://placehold.co/600x400/FDF4E7/8BA888?text=Calm+Therapy+Space" alt="calm therapy room with natural light" style="width:100%; border-radius: 1.5rem;">
+          </div>
+        </div>
+      </div>
+      <!-- About Preview -->
+      <div class="container">
+        <div style="max-width: 800px; margin: 2rem auto 0; text-align: center;">
+          <h2 class="section-title" style="border-left: none; text-align: center;">About Us</h2>
+          <p style="font-size: 1.2rem;">We are a modern mental health and psychiatry practice focused on compassionate, human-centered care. Our goal is to create a safe space where you feel heard, supported, and respected.</p>
+          <a href="#" data-page="about" class="btn-outline nav-link" style="margin-top: 1.2rem; display: inline-block;">Learn more →</a>
+        </div>
+      </div>
+      <!-- Services Preview -->
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+          <div class="service-card"><i class="fas fa-user-friends"></i><h3>Individual Therapy</h3><p>Personalized one-on-one sessions for growth and healing.</p></div>
+          <div class="service-card"><i class="fas fa-pills"></i><h3>Psychiatry & Medication</h3><p>Compassionate medication management & evaluations.</p></div>
+          <div class="service-card"><i class="fas fa-heart-broken"></i><h3>Anxiety & Depression</h3><p>Evidence-based treatment to regain balance.</p></div>
+          <div class="service-card"><i class="fas fa-brain"></i><h3>Trauma Therapy</h3><p>Safe, trauma-informed approaches for healing.</p></div>
+          <div class="service-card"><i class="fas fa-video"></i><h3>Online Therapy</h3><p>Secure telehealth from anywhere in Texas.</p></div>
+        </div>
+      </div>
+      <!-- Why Choose Us -->
+      <div class="bg-soft-sage" style="margin: 2rem 0;">
+        <div class="container">
+          <h2 class="section-title">Why Choose Us</h2>
+          <div class="why-grid">
+            <div class="why-card"><i class="fas fa-heart"></i><h3>Compassionate & experienced providers</h3><p>Deeply caring clinicians with 10+ years expertise.</p></div>
+            <div class="why-card"><i class="fas fa-lock"></i><h3>Confidential and safe environment</h3><p>HIPAA-compliant, privacy-focused practice.</p></div>
+            <div class="why-card"><i class="fas fa-chalkboard-user"></i><h3>In-person and online sessions</h3><p>Flexible care that fits your lifestyle.</p></div>
+            <div class="why-card"><i class="fas fa-calendar-check"></i><h3>Easy appointment booking</h3><p>Quick forms & responsive scheduling.</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- CTA -->
+      <div class="container" style="margin-bottom: 3rem;">
+        <div class="cta-section">
+          <h2 style="font-size: 1.9rem;">Ready to take the first step toward better mental health?</h2>
+          <button class="btn-primary book-trigger" style="margin-top: 1.5rem;">Book Appointment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about-page" class="hidden-page container">
+      <section>
+        <h1 class="section-title" style="font-size: 2.5rem;">About Calm Mind Clinic</h1>
+        <div style="display: grid; gap: 2rem;">
+          <div><h2>Our Mission</h2><p>Our mission is to provide compassionate, evidence-based mental health care in a safe, supportive, and non-judgmental environment.</p></div>
+          <div><h2>Our Vision</h2><p>We aim to make mental health care accessible, personal, and focused on real, lasting improvement.</p></div>
+          <div><h2>Provider Story</h2><p>Dr. Aliya Shah, Licensed Psychiatrist with 10+ years of experience in anxiety, depression, and trauma treatment. She believes in a human-centered approach where every patient feels heard and understood. Alongside a team of skilled therapists, we prioritize warmth and clinical excellence.</p></div>
+        </div>
+        <div class="hero-image" style="margin-top: 2rem;"><img src="https://placehold.co/1000x400/F1E9DE/6F7E64?text=Our+Clinic+Space" style="border-radius: 1.5rem;" alt="warm clinic interior"></div>
+      </section>
+    </div>
+
+    <!-- SERVICES PAGE (detailed) -->
+    <div id="services-page" class="hidden-page container">
+      <section>
+        <h1 class="section-title">Our Services</h1>
+        <div class="services-grid">
+          <div class="service-card"><i class="fas fa-user-md"></i><h3>Individual Therapy</h3><p><strong>Who it is for:</strong> Adults & teens seeking personal growth. <br><strong>Benefits:</strong> Improve coping, self-awareness, emotional resilience.</p><button class="btn-primary book-trigger" style="margin-top:1rem; width:100%;">Book Appointment</button></div>
+          <div class="service-card"><i class="fas fa-stethoscope"></i><h3>Psychiatry & Medication Management</h3><p><strong>Who it is for:</strong> Those needing medication support. <br><strong>Benefits:</strong> Expert evaluation, ongoing monitoring, integrated care.</p><button class="btn-primary book-trigger" style="margin-top:1rem; width:100%;">Book Appointment</button></div>
+          <div class="service-card"><i class="fas fa-hand-holding-heart"></i><h3>Anxiety Treatment</h3><p><strong>Who it is for:</strong> Panic, GAD, social anxiety. <br><strong>Benefits:</strong> CBT, mindfulness, practical tools for calm.</p><button class="btn-primary book-trigger" style="margin-top:1rem; width:100%;">Book Appointment</button></div>
+          <div class="service-card"><i class="fas fa-cloud-rain"></i><h3>Depression Treatment</h3><p><strong>Who it is for:</strong> Persistent sadness, low motivation. <br><strong>Benefits:</strong> Evidence-based therapy, supportive environment.</p><button class="btn-primary book-trigger" style="margin-top:1rem; width:100%;">Book Appointment</button></div>
+          <div class="service-card"><i class="fas fa-shield-alt"></i><h3>Trauma & PTSD Therapy</h3><p><strong>Who it is for:</strong> Survivors of trauma. <br><strong>Benefits:</strong> EMDR, trauma-focused CBT, safety and stabilization.</p><button class="btn-primary book-trigger" style="margin-top:1rem; width:100%;">Book Appointment</button></div>
+          <div class="service-card"><i class="fas fa-laptop-medical"></i><h3>Online Therapy</h3><p><strong>Who it is for:</strong> Texas residents seeking convenience. <br><strong>Benefits:</strong> Private video sessions, same quality care.</p><button class="btn-primary book-trigger" style="margin-top:1rem; width:100%;">Book Appointment</button></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RESOURCES PAGE (FAQ + Blog) -->
+    <div id="resources-page" class="hidden-page container">
+      <section>
+        <h1 class="section-title">Resources & Insights</h1>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><strong>Do you accept insurance?</strong><br>We accept major insurances including Aetna, Cigna, and BCBS. Please contact us for details.</div>
+        <div class="faq-item"><strong>Do you offer online sessions?</strong><br>Yes, we offer secure, HIPAA-compliant telehealth sessions for all Texas residents.</div>
+        <div class="faq-item"><strong>How do I book an appointment?</strong><br>Simply click “Book Appointment” anywhere on site, fill the intake form, and we’ll reach out within 24h.</div>
+        <div class="faq-item"><strong>Is my information confidential?</strong><br>Absolutely. We follow strict HIPAA guidelines and never share your data without consent.</div>
+        <h2 style="margin-top: 2rem;">Recent Articles</h2>
+        <div class="blog-grid">
+          <div class="blog-card"><h3>How to Manage Anxiety in Daily Life</h3><p>Simple grounding techniques and mindful routines to ease anxious thoughts...</p><a href="#" style="font-weight:500;">Read more →</a></div>
+          <div class="blog-card"><h3>Signs You May Benefit from Therapy</h3><p>Persistent sadness, irritability, or feeling stuck? Therapy can help unlock clarity.</p><a href="#" style="font-weight:500;">Read more →</a></div>
+          <div class="blog-card"><h3>How to Improve Your Mental Health</h3><p>Small steps: quality sleep, connection, and self-compassion can transform well-being.</p><a href="#" style="font-weight:500;">Read more →</a></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT + INTAKE PAGE (combined) -->
+    <div id="contact-page" class="hidden-page container">
+      <section>
+        <h1 class="section-title">Contact & Intake</h1>
+        <div class="contact-grid">
+          <div>
+            <h3>Get in Touch</h3>
+            <p><i class="fas fa-phone-alt"></i> (555) 123-4567</p>
+            <p><i class="fas fa-envelope"></i> info@calmmindclinic.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Wellness Street, Suite 200, Austin, Texas</p>
+            <p><i class="far fa-clock"></i> Mon–Fri: 9am – 6pm <br> Saturday: 10am – 2pm</p>
+            <div class="map-placeholder"><i class="fas fa-map"></i> [Interactive Map] 123 Wellness St, Austin, TX</div>
+          </div>
+          <div>
+            <h3>Request Appointment / Inquiry</h3>
+            <p style="font-size:0.9rem;">*All forms are secure and HIPAA-conscious. No sensitive data stored publicly.</p>
+            <form id="contact-intake-form">
+              <div class="form-group"><input type="text" placeholder="Full Name *" required id="form-name"></div>
+              <div class="form-group"><input type="email" placeholder="Email *" required id="form-email"></div>
+              <div class="form-group"><input type="tel" placeholder="Phone Number" id="form-phone"></div>
+              <div class="form-group"><textarea rows="3" placeholder="Message or brief reason for appointment (confidential) *" required id="form-message"></textarea></div>
+              <button type="submit" class="btn-primary">Send Inquiry</button>
+              <p id="form-feedback" style="margin-top:1rem; font-size:0.9rem;"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOOK PAGE (same as contact/intake but focused) -->
+    <div id="book-page" class="hidden-page container">
+      <section style="max-width: 700px; margin: 0 auto;">
+        <h1 class="section-title">Book an Appointment</h1>
+        <p>Fill out this quick intake form. We'll contact you within 24 hours to confirm a time.</p>
+        <form id="book-form">
+          <div class="form-group"><input type="text" placeholder="Full Name *" required id="book-name"></div>
+          <div class="form-group"><input type="email" placeholder="Email *" required id="book-email"></div>
+          <div class="form-group"><input type="tel" placeholder="Phone" id="book-phone"></div>
+          <div class="form-group"><select id="book-service"><option>Individual Therapy</option><option>Psychiatry & Medication</option><option>Anxiety/Depression</option><option>Trauma Therapy</option><option>Online Therapy</option></select></div>
+          <div class="form-group"><textarea rows="3" placeholder="Tell us a bit about your needs (optional)"></textarea></div>
+          <button type="submit" class="btn-primary">Submit Booking Request</button>
+          <p id="book-feedback" style="margin-top:1rem;"></p>
+        </form>
+        <hr>
+        <p>Prefer call? (555) 123-4567 | info@calmmindclinic.com</p>
+      </section>
+    </div>
+
+    <!-- Privacy Policy dummy -->
+    <div id="privacy-modal" style="display:none; background:white; border-radius: 2rem; max-width: 800px; margin:2rem auto; padding:2rem;">
+      <h2>Privacy Policy (HIPAA-conscious)</h2>
+      <p>We prioritize your confidentiality. All forms are transmitted securely. We do not store sensitive medical data on public servers. For full policy, please contact us directly.</p>
+      <button id="close-privacy" class="btn-outline">Close</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><h4>Calm Mind Clinic</h4><p>© 2025 · Compassionate mental health</p></div>
+      <div><h4>Contact</h4><p>(555) 123-4567<br>info@calmmindclinic.com</p></div>
+      <div><h4>Legal</h4><a href="#" id="privacy-link">Privacy Policy</a><br><a href="#" data-page="contact" class="nav-link">Contact</a></div>
+    </div>
+    <div class="container" style="text-align: center; margin-top: 2rem;"><small>This is a demo practice site — for educational & portfolio purposes. HIPAA-conscious forms, no real data stored.</small></div>
+  </footer>
+
+  <script>
+    // Simple SPA-like routing
+    const pages = ['home', 'about', 'services', 'resources', 'contact', 'book'];
+    function showPage(pageId) {
+      pages.forEach(p => {
+        const el = document.getElementById(`${p}-page`);
+        if(el) el.classList.add('hidden-page');
+        if(el) el.classList.remove('active-page');
+      });
+      const active = document.getElementById(`${pageId}-page`);
+      if(active) {
+        active.classList.remove('hidden-page');
+        active.classList.add('active-page');
+      }
+      // update nav active class
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('data-page');
+        if(linkPage === pageId) link.classList.add('active');
+        else link.classList.remove('active');
+      });
+      window.scrollTo(0,0);
+    }
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.getAttribute('data-page');
+        if(page && pages.includes(page)) showPage(page);
+        else if(page === 'book') showPage('book');
+      });
+    });
+    document.querySelectorAll('.book-trigger').forEach(btn => {
+      btn.addEventListener('click', () => showPage('book'));
+    });
+    // form handlers (simulate submit)
+    function handleFormSubmit(formId, feedbackId, resetFields=true) {
+      const form = document.getElementById(formId);
+      if(!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById(feedbackId);
+        if(feedback) {
+          feedback.innerHTML = '<span class="success-message">✓ Your message has been received. We will reach out within 24 hours (confidential).</span>';
+          if(resetFields) form.reset();
+          setTimeout(() => { if(feedback) feedback.innerHTML = ''; }, 5000);
+        } else { alert("Demo: inquiry sent. We'll contact you soon."); if(resetFields) form.reset(); }
+      });
+    }
+    handleFormSubmit('contact-intake-form', 'form-feedback');
+    handleFormSubmit('book-form', 'book-feedback');
+
+    // privacy modal light
+    const privacyLink = document.getElementById('privacy-link');
+    const modalDiv = document.getElementById('privacy-modal');
+    if(privacyLink) {
+      privacyLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if(modalDiv.style.display === 'none' || !modalDiv.style.display) {
+          modalDiv.style.display = 'block';
+          document.body.appendChild(modalDiv);
+          modalDiv.style.position = 'fixed'; modalDiv.style.top='20%'; modalDiv.style.left='10%'; modalDiv.style.right='10%'; modalDiv.style.zIndex='1000'; modalDiv.style.background='white'; modalDiv.style.boxShadow='0 20px 30px rgba(0,0,0,0.1)';
+        } else modalDiv.style.display = 'none';
+      });
+      document.getElementById('close-privacy')?.addEventListener('click', () => modalDiv.style.display = 'none');
+    }
+    // ensure forms demo
+    console.log("Modern mental health site loaded — warm, responsive, SEO ready");
+  </script>
+</body>
+</html>
